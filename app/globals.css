@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 6% 6%;
+    --surface: 240 5% 98%;
+    --surface-2: 240 5% 96%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 42%;
+    --border: 240 6% 92%;
+    --border-strong: 240 6% 86%;
+    --accent: 258 90% 56%;
+    --accent-foreground: 0 0% 100%;
+    --ring: 258 90% 56%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 6% 6%;
+  }
+
+  .dark {
+    --background: 240 7% 5%;
+    --foreground: 210 40% 96%;
+    --surface: 240 6% 8%;
+    --surface-2: 240 5% 11%;
+    --muted: 240 5% 13%;
+    --muted-foreground: 215 16% 62%;
+    --border: 240 5% 15%;
+    --border-strong: 240 5% 22%;
+    --accent: 258 92% 66%;
+    --accent-foreground: 240 7% 5%;
+    --ring: 258 92% 66%;
+    --card: 240 7% 7%;
+    --card-foreground: 210 40% 96%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background-color: hsl(var(--accent) / 0.25);
+    color: hsl(var(--foreground));
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border-strong));
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+}
+
+@layer components {
+  .container-tight {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  .section-title {
+    @apply font-display text-display-lg font-semibold tracking-tight text-foreground;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-accent;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-border bg-card transition-colors;
+  }
+
+  .card-surface:hover {
+    @apply border-border-strong;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-[13px] font-medium text-foreground transition-all;
+  }
+
+  .pill:hover {
+    @apply border-border-strong;
+  }
+
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5 text-foreground transition-colors;
+  }
+
+  .link-underline::after {
+    content: "";
+    @apply absolute bottom-0 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-300 ease-out;
+  }
+
+  .link-underline:hover::after {
+    @apply origin-left scale-x-100;
+  }
+
+  /* Grid background pattern */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.6) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.6) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .bg-dots {
+    background-image: radial-gradient(hsl(var(--border-strong) / 0.8) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Mask fade for decorative patterns */
+  .mask-fade-edges {
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at center, #000 50%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 60% at center, #000 50%, transparent 100%);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
